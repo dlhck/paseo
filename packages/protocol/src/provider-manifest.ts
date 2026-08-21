@@ -167,6 +167,46 @@ export const OMP_MODES: AgentProviderModeDefinition[] = [
   },
 ];
 
+const CURSOR_MODES: AgentProviderModeDefinition[] = [
+  {
+    id: "plan",
+    label: "Plan Mode",
+    description: "Read-only planning: analyze and propose a plan without editing files",
+    icon: "ShieldEllipsis",
+    colorTier: "planning",
+  },
+  {
+    id: "ask",
+    label: "Ask",
+    description: "Read-only Q&A for explanations and questions",
+    icon: "ShieldCheck",
+    colorTier: "safe",
+  },
+  {
+    id: "default",
+    label: "Agent",
+    description:
+      "Runs tools allowed by your Cursor permission settings and rejects the rest; headless runs cannot prompt",
+    icon: "Shield",
+    colorTier: "safe",
+  },
+  {
+    id: "auto-review",
+    label: "Auto-review",
+    description: "Cursor's server classifier auto-runs safe tool calls and rejects the rest",
+    icon: "ShieldAlert",
+    colorTier: "moderate",
+  },
+  {
+    id: "force",
+    label: "Run Everything",
+    description: "Force-allows every command unless your Cursor settings explicitly deny it",
+    icon: "ShieldOff",
+    colorTier: "dangerous",
+    isUnattended: true,
+  },
+];
+
 const MOCK_LOAD_TEST_MODES: AgentProviderModeDefinition[] = [
   {
     id: "load-test",
@@ -225,6 +265,14 @@ export const AGENT_PROVIDER_DEFINITIONS: AgentProviderDefinition[] = [
     description: "GitHub Copilot via Agent Client Protocol with dynamic modes and session support",
     defaultModeId: "https://agentclientprotocol.com/protocol/session-modes#agent",
     modes: COPILOT_MODES,
+  },
+  {
+    id: "cursor",
+    label: "Cursor",
+    description:
+      "Cursor's coding agent via the cursor-agent CLI with streaming, plan mode, and chat resume",
+    defaultModeId: "default",
+    modes: CURSOR_MODES,
   },
   {
     id: "opencode",

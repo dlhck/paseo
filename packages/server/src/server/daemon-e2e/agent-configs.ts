@@ -45,6 +45,14 @@ export const agentConfigs = {
       ask: "https://agentclientprotocol.com/protocol/session-modes#agent",
     },
   },
+  cursor: {
+    provider: "cursor",
+    model: "auto",
+    modes: {
+      full: "force",
+      ask: "default",
+    },
+  },
   opencode: {
     provider: "opencode",
     model: "opencode/big-pickle",
